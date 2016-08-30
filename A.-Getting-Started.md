@@ -4,7 +4,7 @@ The following is for a Windows pc, but the basic steps should be more or less th
 
 First, plug a MicroB USB cable into your computer and the other end into the Dragonfly. The green power-on light should come on but nothing much else should happen.
 
-Next, hold down the boot button and press reset, then let the boot button go. Your computer should detect the STM Bootloader embedded in the STM32L476 chip on the Dragonfly. If you look in your Windows Device Manager you should see under Universal Serial Bus controllers an entry for STM Device in DFU Mode. Good, this means your pc has recognized new hardware and the STM Bootloader in particular. We want the pc to view this as other device, like a hard drive to access the 16 MByte QSPI flash on the Dragonfly, a virtual COM port so you can flash programs on the Dragonfly with the Arduino IDE, etc. So what to do next?
+Next, hold down the boot button and press reset, then let the boot button go. Your computer should detect the STM Bootloader embedded in the STM32L476 chip on the Dragonfly. If you look in your Windows Device Manager you should see under Universal Serial Bus controllers an entry for STM Device in DFU Mode. Good, this means your pc has recognized new hardware and the STM Bootloader in particular. We want the pc to view this as other devices too, like a removable hard disk to access the 16 MByte QSPI flash on the Dragonfly, a virtual COM port so you can flash programs on the Dragonfly with the Arduino IDE, etc. So what to do next?
 
 Download a friendly USB driver utility called [Zadig](http://zadig.akeo.ie/). This will allow a proper driver for your windows version and enable all of the devices hidden in your new Dragonfly.
 
