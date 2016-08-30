@@ -8,7 +8,7 @@ Next, hold down the boot button and press reset, then let the boot button go. Yo
 
 Download a friendly USB driver utility called [Zadig](http://zadig.akeo.ie/). This will allow a proper driver for your windows version and enable all of the devices hidden in your new Dragonfly.
 
-Once downloaded, start up Zadig. In the options tab check List all devices. You should see STM Device in DFU Mode in the Zadig device bar just like was listed in the Windows Device Manager. Good!
+Once downloaded, start up Zadig. In the options tab check "List all devices". You should see STM Device in DFU Mode in the Zadig device bar just like it was listed in the Windows Device Manager. Good!
 
 Click replace driver....wait for the driver was installed successfully indication. Now your Dragonfly shows up as an STM Device in DFU Mode under the USB devices category. Almost there.
 
