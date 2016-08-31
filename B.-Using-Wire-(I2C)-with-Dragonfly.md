@@ -1,7 +1,7 @@
 Dragonfly has four readily accessible I2C ports: I2C0 on the back pads, I2C0 on the top on pins 20/21, I2C1 on pins A4/5 (traditional Arduino I2C) and I2C2 on pins 3/4 (see the Dragonfly pinout map on the home page). I2C0 is the same port and the user can choose to use either the back pads or pins 20/21 but not both. But the user can also choose to use I2C0, I2C1, and I2C2 simultaneously. The way these choices is made is with the wore.begin function invoked usually in the setup function of the Arduino IDE sketch.
 
          Wire.begin(0, 400000, false); means pins 20/21 (marked SDA/SCL on the board top)
-	     Wire.begin(0, 400000, true);  means back pads top)
+	     Wire.begin(0, 400000, true);  means back pads  
 	     Wire1.begin(0, 400000, true); means pins A4/A5
 	     Wire2.begin(0, 400000, true); means pins 3/4
 
