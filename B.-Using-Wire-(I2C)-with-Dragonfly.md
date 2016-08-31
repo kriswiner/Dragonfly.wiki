@@ -10,6 +10,7 @@ The 400000 is the I2C bus speed (400 kHz), and the user can choose 100000, 40000
 Just make sure you use these simple read/write functions to do your I2C transactions:
 
 	       // I2C read/write functions  
+
 	        void writeByte(uint8_t address, uint8_t subAddress, uint8_t data) {
 	        uint8_t temp[2];
 	        temp[0] = subAddress;
