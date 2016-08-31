@@ -5,7 +5,7 @@ Dragonfly has four readily accessible I2C ports: I2C0 on the back pads, I2C0 on 
 	     Wire1.begin(0, 400000, true); means pins A4/A5
 	     Wire2.begin(0, 400000, true); means pins 3/4
 
-The 400000 is the I2C bus speed, and the user can choose 100000, 400000, or 1000000, _etc_ if the I2C sensors support these rates.
+The 400000 is the I2C bus speed (400 kHz), and the user can choose 100000, 400000, or 1000000, _etc_ if the I2C sensors support these rates.
 
 Just make sure you use these simple read/write functions to do your I2C transactions:
 
