@@ -5,12 +5,12 @@ Dragonfly has four readily accessible I2C ports: I2C0 on the back pads, I2C0 on 
 
          or 
 
-         Wire1.begin(TWI_PINS_A4_A5);  
+         Wire1.begin();  // Use pins A4 and A5 for I2C
          Wire1.setClock(400000); //I2C frequency at 400 kHz
 
          or
 
-         Wire2.begin(TWI_PINS_3_4);  
+         Wire2.begin();  // Use pins 3 and 4 for I2C
          Wire2.setClock(400000); //I2C frequency at 400 kHz
 
 The 400000 is the I2C bus speed (400 kHz), and the user can choose 100000, 400000, or 1000000, _etc_ if the I2C sensors support these rates.
