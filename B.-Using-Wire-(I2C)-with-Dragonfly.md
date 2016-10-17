@@ -1,8 +1,17 @@
 Dragonfly has four readily accessible I2C ports: I2C0 on the back pads, I2C0 on pins 20 & 21 (marked SDA/SCL in silkscreen on the board top), I2C1 on pins A4 & A5 (traditional Arduino I2C) and I2C2 on pins 3 & 4 (see the Dragonfly pinout map on the home page). I2C0 is the same port and the user can choose to use either the back pads or pins 20 & 21 but not both. But the user can also choose to use I2C0, I2C1, and I2C2 simultaneously. The way these choices are made is with the Wire.begin function invoked usually in the setup function of the Arduino IDE sketch.
 
-         // set I2C for back pins, other choices are TWI_PINS_20_21, TWI_PINS_3_4, TWI_PINS_A4_A5
-         Wire.begin(TWI_PINS_42_43 ); 
+         Wire.begin(TWI_PINS_42_43); // set I2C for back pins, the other choice is TWI_PINS_20_21 
          Wire.setClock(400000); //I2C frequency at 400 kHz
+
+         or 
+
+         Wire1.begin(TWI_PINS_3_4);  
+         Wire1.setClock(400000); //I2C frequency at 400 kHz
+
+         or
+
+         Wire2.begin(TWI_PINS_A4_A5);  
+         Wire2.setClock(400000); //I2C frequency at 400 kHz
 
 The 400000 is the I2C bus speed (400 kHz), and the user can choose 100000, 400000, or 1000000, _etc_ if the I2C sensors support these rates.
 
