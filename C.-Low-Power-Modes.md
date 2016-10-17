@@ -8,4 +8,6 @@ You can see that the current used drops linearly with reductions in CPU clock sp
 
 Better still is to be able to transition dynamically between power modes depending on the demands on the processor. Some of this is already done dynamically in order to drop the average power usage at all clock speeds while waiting for interrupts or waiting for events, etc. Soon the user will be able to chose to enter various low power modes for a specific time or while waiting for a specific event (sensor interrupt, etc) for fuller control over the average power usage.
 
-It should be clear that running at the lowest power (~1 MHz) most of the time and ramping up the power to respond to a sensor data ready interrupt, threshold event detection, or to log some data into the flash memory before returning to the low power state could keep the average power usage well under 1 mA. This is a necessary strategy for long-lived battery-powered applications.
+It should be clear that running at the lowest power (~1 MHz) most of the time and ramping up the power to respond to a sensor data ready interrupt, threshold event detection, or to log some data into the flash memory before returning to the low power state could keep the average power usage well under 1 mA. This is a necessary strategy for long-lived battery-powered applications; a 500 mAH LiPo battery at ~1 mA average power usage means twenty days before recharging.
+
+Once we expose the very lowest power options (STANDBY and STOP) to the user (soon), the average power used during processor idle will drop significantly further.
