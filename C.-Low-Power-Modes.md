@@ -102,7 +102,7 @@ By using the very lowest power options (STANDBY and STOP), the average power use
       display.refresh();
       
       digitalWrite(myLed, HIGH); // flash the led
-      delay(1);
+      delay(1); // 1 ms flash is enough to see
       digitalWrite(myLed, LOW);
       count = millis();
 
