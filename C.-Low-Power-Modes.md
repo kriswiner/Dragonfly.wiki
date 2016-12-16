@@ -12,4 +12,99 @@ Better still is to be able to transition dynamically between power modes dependi
 
 It should be clear that running at low power (~1 MHz) most of the time and ramping up the power to respond to a sensor data ready interrupt, threshold event detection, or to log some data into the flash memory before returning to the low power state could keep the average power usage well under 1 mA. This is a necessary strategy for long-lived battery-powered applications; a 500 mAH LiPo battery at ~1 mA average power usage means twenty days before recharging. Or continuous recharging via a [small solar cell](https://www.oshpark.com/shared_projects/tksisJZ6) becomes feasible.
 
-Once we expose the very lowest power options (STANDBY and STOP) to the user (soon), the average power used during processor idle will drop significantly further.
+By using the very lowest power options (STANDBY and STOP), the average power used during processor idle drops significantly further. Here is a complete example of how to use the STOP mode with a timeout (STM32.stop(timeout);) in the main loop to periodically read sensors, output the data to the display (serial output doesn't work once STOP mode is entered), and then go back to sleep for a particular time (in this case, five seconds):
+
+void loop()
+{
+    // BME280 Data
+    rawTemp =   readBME280Temperature();
+    temperature_C = (float) BME280_compensate_T(rawTemp)/100.0f; // temperature in Centigrade
+    temperature_F = 9.0f*temperature_C/5.0f + 32.0f;
+    rawPress =  readBME280Pressure();
+    pressure = (float) BME280_compensate_P(rawPress)/25600.0f; // Pressure in millibar
+    altitude = 145366.45f*(1.0f - powf((pressure/1013.25f), 0.190284f));
+    rawHumidity =  readBME280Humidity();
+    humidity = (float) BME280_compensate_H(rawHumidity)/1024.0f; // Humidity in %RH
+
+    // VEML6040 Data
+    getRGBWdata(RGBWData);
+    redLight = (float)RGBWData[0]/96.0f;
+    greenLight = (float)RGBWData[1]/74.0f;
+    blueLight = (float)RGBWData[2]/56.0f;
+    ambientLight = (float)RGBWData[1]*GSensitivity;
+
+    rawPress =  readBME280Pressure();
+    pressure = (float) BME280_compensate_P(rawPress)/25600.0f; // Pressure in mbar
+    rawTemp =   readBME280Temperature();
+    temperature_C = (float) BME280_compensate_T(rawTemp)/100.0f;
+    rawHumidity =   readBME280Humidity();
+    humidity = (float) BME280_compensate_H(rawHumidity)/1024.0f;
+ 
+      Serial.println("BME280:");
+      Serial.print("Altimeter temperature = "); 
+      Serial.print( temperature_C, 2); 
+      Serial.println(" C"); // temperature in degrees Celsius
+      Serial.print("Altimeter temperature = "); 
+      Serial.print(9.0f*temperature_C/5.0f + 32.0f, 2); 
+      Serial.println(" F"); // temperature in degrees Fahrenheit
+      Serial.print("Altimeter pressure = "); 
+      Serial.print(pressure, 2);  
+      Serial.println(" mbar");// pressure in millibar
+      altitude = 145366.45f*(1.0f - powf((pressure/1013.25f), 0.190284f));
+      Serial.print("Altitude = "); 
+      Serial.print(altitude, 2); 
+      Serial.println(" feet");
+      Serial.print("Altimeter humidity = "); 
+      Serial.print(humidity, 1);  
+      Serial.println(" %RH");// pressure in millibar
+      Serial.println(" ");
+
+      getRGBWdata(RGBWData);
+      Serial.print("Red raw counts = ");   Serial.println(RGBWData[0]);
+      Serial.print("Green raw counts = "); Serial.println(RGBWData[1]);
+      Serial.print("Blue raw counts = ");  Serial.println(RGBWData[2]);
+      Serial.print("White raw counts = "); Serial.println(RGBWData[3]);
+      Serial.print("Inferred IR raw counts = "); Serial.println(RGBWData[3] - RGBWData[0] - RGBWData[1] - RGBWData[2]);
+      Serial.println("  ");
+ 
+      Serial.print("Red   light power density = "); Serial.print((float)RGBWData[0]/96.0f, 2); Serial.println(" microWatt/cm^2");
+      Serial.print("Green light power density = "); Serial.print((float)RGBWData[1]/74.0f, 2); Serial.println(" microWatt/cm^2");
+      Serial.print("Blue  light power density = "); Serial.print((float)RGBWData[2]/56.0f, 2); Serial.println(" microWatt/cm^2");
+      Serial.println("  ");
+
+      Serial.print("Ambient light intensity = "); Serial.print((float)RGBWData[1]*GSensitivity, 2); Serial.println(" lux");
+      Serial.println("  ");
+
+  // Empirical estimation of the correlated color temperature CCT:
+  // see https://www.vishay.com/docs/84331/designingveml6040.pdf
+      float temp = ( (float) (RGBWData[0] - RGBWData[2])/(float) RGBWData[1] );
+      float CCT = 4278.6f*pow(temp, -1.2455f) + 0.5f;
+
+      Serial.print("Correlated Color Temperature = "); Serial.print(CCT); Serial.println(" Kelvin");
+      Serial.println("  ");
+
+      display.clearDisplay();
+      display.setCursor(0,0); display.print("P "); display.print(pressure); display.print(" mbar");
+      display.setCursor(0,10); display.print("Alt "); display.print(altitude, 1); display.println(" ft");
+      display.setCursor(0,20); display.print("T "); display.print(temperature_C, 1); display.print(" C "); display.print(9.0f*(temperature_C)/5.0f + 32.0f, 1); display.println(" F");
+      display.setCursor(0,30); display.print("rH "); display.print(humidity); display.print(" %rH");
+      display.setCursor(0,40); display.print("R "); display.print((float)RGBWData[0]/96.0f); display.print(" mW/cm2");
+      display.setCursor(0,50); display.print("G "); display.print((float)RGBWData[1]/74.0f); display.print(" mW/cm2 ");  
+      display.setCursor(0,60); display.print("B "); display.print((float)RGBWData[2]/56.0f); display.print(" mW/cm2");
+      display.setCursor(0,70); display.print(RTC.getMonth()); display.print("/"); display.print(RTC.getDay()); display.print("/"); display.print(RTC.getYear());     
+      Minutes = RTC.getMinutes();
+      Hours   = RTC.getHours();     
+      display.setCursor(0,80); 
+      if(Hours < 10) {display.print("0"); display.print(Hours);} else display.print(Hours);
+      display.print(":"); 
+      if(Minutes < 10) {display.print("0"); display.print(Minutes);} else display.print(Minutes); 
+      display.print(":"); display.print(RTC.getSeconds());  
+      display.refresh();
+      
+      digitalWrite(myLed, HIGH); // flash the led
+      delay(1);
+      digitalWrite(myLed, LOW);
+      count = millis();
+
+      STM32.stop(5000);    
+}
