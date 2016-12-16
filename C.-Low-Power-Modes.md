@@ -14,8 +14,8 @@ It should be clear that running at low power (~1 MHz) most of the time and rampi
 
 By using the very lowest power options (STANDBY and STOP), the average power used during processor idle drops significantly further. Here is a complete example of how to use the STOP mode with a timeout (STM32.stop(timeout);) in the main loop to periodically read sensors, output the data to the display (serial output doesn't work once STOP mode is entered), and then go back to sleep for a particular time (in this case, five seconds):
 
-void loop()
-{
+    void loop()
+    {
     // BME280 Data
     rawTemp =   readBME280Temperature();
     temperature_C = (float) BME280_compensate_T(rawTemp)/100.0f; // temperature in Centigrade
@@ -75,8 +75,8 @@ void loop()
       Serial.print("Ambient light intensity = "); Serial.print((float)RGBWData[1]*GSensitivity, 2); Serial.println(" lux");
       Serial.println("  ");
 
-  // Empirical estimation of the correlated color temperature CCT:
-  // see https://www.vishay.com/docs/84331/designingveml6040.pdf
+      // Empirical estimation of the correlated color temperature CCT:
+      see https://www.vishay.com/docs/84331/designingveml6040.pdf
       float temp = ( (float) (RGBWData[0] - RGBWData[2])/(float) RGBWData[1] );
       float CCT = 4278.6f*pow(temp, -1.2455f) + 0.5f;
 
@@ -86,7 +86,7 @@ void loop()
       display.clearDisplay();
       display.setCursor(0,0); display.print("P "); display.print(pressure); display.print(" mbar");
       display.setCursor(0,10); display.print("Alt "); display.print(altitude, 1); display.println(" ft");
-      display.setCursor(0,20); display.print("T "); display.print(temperature_C, 1); display.print(" C "); display.print(9.0f*(temperature_C)/5.0f + 32.0f, 1); display.println(" F");
+      display.setCursor(0,20); display.print("T "); display.print(temperature_C, 1); display.print(" C ");    display.print(9.0f*(temperature_C)/5.0f + 32.0f, 1); display.println(" F");
       display.setCursor(0,30); display.print("rH "); display.print(humidity); display.print(" %rH");
       display.setCursor(0,40); display.print("R "); display.print((float)RGBWData[0]/96.0f); display.print(" mW/cm2");
       display.setCursor(0,50); display.print("G "); display.print((float)RGBWData[1]/74.0f); display.print(" mW/cm2 ");  
@@ -107,4 +107,4 @@ void loop()
       count = millis();
 
       STM32.stop(5000);    
-}
+      }
