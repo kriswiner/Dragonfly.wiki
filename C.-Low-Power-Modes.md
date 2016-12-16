@@ -108,3 +108,5 @@ By using the very lowest power options (STANDBY and STOP), the average power use
 
       STM32.stop(5000);    
       }
+
+Witht a 2 second time out, the STM32L432 plus BME280 pressure, humidity, temperature sensor plus VEML6040 RGBW ambient light sensor plus Sharp memory display can run for 120 hours on a 150 mAH LiPo battery, or ~1.25 mA average power usage. At five second timeout I expect the current usage to drop well below 1 mA. Tests are running now...
