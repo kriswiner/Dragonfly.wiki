@@ -4,4 +4,4 @@ Welcome to the Dragonfly wiki!
 
 Having trouble with Dragonfly or have a question?
 
-Contact me at onehorse@earthlink.net.
+Contact me at tleracorp@gmail.com.
